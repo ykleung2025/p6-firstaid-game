@@ -44,7 +44,7 @@ python3 -m http.server 8765
 ## 檔案
 
 - `index.html`：遊戲頁（GitHub Pages 根目錄）
-- `css/styles.css?v=1`、`js/game.js?v=1`：樣式與程式，快取版本號要一起改
+- `css/styles.css?v=3`、`js/game.js?v=3`：樣式與程式，快取版本號要一起改
 - `assets/items/`：12 件用品圖
 - `assets/scenes/`：情景靜幀
 - `assets/video/`：開場、情景和用品短片
