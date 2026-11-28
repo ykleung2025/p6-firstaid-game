@@ -26,29 +26,12 @@ const ITEM_BY_ID = Object.fromEntries(ITEMS.map((item) => [item.id, item]));
 
 const BASIC_IDS = ["gloves", "mask", "gauze", "plaster", "swab", "thermometer"];
 
-const INTROS = {
-  scrape: {
-    video: "assets/video/intro-scrape.mp4",
-    poster: "assets/scenes/scene-scrape.png",
-    label: "天天在操場擦傷了膝蓋",
-    caption: "天天在操場擦傷了膝蓋。",
-    button: "天天：擦傷膝蓋",
-  },
-  sprain: {
-    video: "assets/video/intro-sprain.mp4",
-    poster: "assets/scenes/scene-sprain.png",
-    label: "樂樂在操場扭到腳踝",
-    caption: "樂樂在操場扭到腳踝。",
-    button: "樂樂：扭到腳踝",
-  },
-};
-
 const QUESTIONS = [
   {
     id: "scrape",
     stem: "擦傷",
-    blurb: "天天在操場擦傷了膝蓋。",
-    label: "天天在操場擦傷了膝蓋",
+    blurb: "在操場擦傷了膝蓋。",
+    label: "在操場擦傷了膝蓋",
     video: "assets/video/intro-scrape.mp4",
     poster: "assets/scenes/scene-scrape.png",
     correct: ["gauze", "saline"],
@@ -57,8 +40,8 @@ const QUESTIONS = [
   {
     id: "sprain",
     stem: "輕微扭傷",
-    blurb: "樂樂在操場扭到腳踝。",
-    label: "樂樂在操場扭到腳踝",
+    blurb: "在操場扭到腳踝。",
+    label: "在操場扭到腳踝",
     video: "assets/video/intro-sprain.mp4",
     poster: "assets/scenes/scene-sprain.png",
     correct: ["coldpack", "elastic"],
@@ -67,8 +50,8 @@ const QUESTIONS = [
   {
     id: "temperature",
     stem: "量體溫",
-    blurb: "樂樂在課室感到不適。",
-    label: "樂樂在課室感到不適",
+    blurb: "在課室感到不適。",
+    label: "在課室感到不適",
     video: "assets/video/scene-temperature.mp4",
     poster: "assets/scenes/scene-temperature.png",
     correct: ["thermometer"],
@@ -77,8 +60,8 @@ const QUESTIONS = [
   {
     id: "cover",
     stem: "小傷口要覆蓋",
-    blurb: "天天在課室，手指有一個小小的傷口。",
-    label: "天天在課室，手指有一個小小的傷口",
+    blurb: "在課室，手指有一個小小的傷口。",
+    label: "在課室，手指有一個小小的傷口",
     video: "assets/video/scene-cover-wound.mp4",
     poster: "assets/scenes/scene-cover-wound.png",
     correct: ["plaster"],
@@ -91,8 +74,6 @@ const LEVEL_KEY = "firstaid-game1-level";
 const state = {
   screen: "home",
   level: "all",
-  intro: "scrape",
-  narration: false,
   pool: [],
   itemOrder: [],
   useOrder: [],
@@ -191,23 +172,6 @@ function announce(text) {
   }, 20);
 }
 
-function speak(text) {
-  if (!state.narration || !text || !window.speechSynthesis) return;
-  try {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "zh-HK";
-    const voices = window.speechSynthesis.getVoices();
-    const voice = voices.find((item) => /zh-HK/i.test(item.lang))
-      || voices.find((item) => /zh-Hant|zh_TW|zh-TW/i.test(item.lang));
-    if (voice) utter.voice = voice;
-    utter.rate = 0.95;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
-  } catch (err) {
-    /* speech is optional */
-  }
-}
-
 function clipHTML(src, poster, label, stem) {
   const stemAttr = stem ? ' data-stem="1"' : "";
   return `
@@ -222,7 +186,7 @@ function clipHTML(src, poster, label, stem) {
 
 function itemButton(item, extraClass) {
   return `
-    <button type="button" class="${extraClass}" data-item="${esc(item.id)}" data-say="${esc(item.name)}" aria-pressed="false">
+    <button type="button" class="${extraClass}" data-item="${esc(item.id)}" aria-pressed="false">
       <span class="item-photo"><img src="${esc(item.image)}" alt="" width="1024" height="1024" draggable="false"></span>
       <span class="item-name">${esc(item.name)}</span>
       <span class="badge">已配對</span>
@@ -242,35 +206,18 @@ function topbar() {
           <h1>急救小先鋒</h1>
         </div>
       </div>
-      <div class="top-actions">
-        <button type="button" class="chip" id="narration" aria-pressed="${state.narration ? "true" : "false"}">朗讀</button>
-        ${back}
-      </div>
+      ${back ? `<div class="top-actions">${back}</div>` : ""}
     </header>`;
 }
 
 function homeHTML() {
-  const intro = INTROS[state.intro];
   return `
     <div class="wrap" data-screen="home">
       ${topbar()}
       <p class="safety">${esc(STRINGS.safety)}</p>
-      <div class="home-grid">
-        <div>
-          <div id="home-clip">
-            ${clipHTML(intro.video, intro.poster, intro.label, false)}
-          </div>
-          <div class="seg" role="group" aria-label="選擇開場短片">
-            ${Object.entries(INTROS).map(([key, item]) => `
-              <button type="button" data-intro="${esc(key)}" aria-pressed="${state.intro === key ? "true" : "false"}">${esc(item.button)}</button>
-            `).join("")}
-          </div>
-          <p class="caption" id="home-caption">${esc(intro.caption)}</p>
-        </div>
-        <div class="big-actions">
-          <button type="button" class="btn-xl btn-match" data-nav="match">遊戲① 配對用品與用途</button>
-          <button type="button" class="btn-xl btn-scenario" data-nav="scenario">遊戲② 按情景選用品</button>
-        </div>
+      <div class="big-actions home-actions">
+        <button type="button" class="btn-xl btn-match" data-nav="match">遊戲① 配對用品與用途</button>
+        <button type="button" class="btn-xl btn-scenario" data-nav="scenario">遊戲② 按情景選用品</button>
       </div>
       <fieldset class="teacher">
         <legend>教師設定</legend>
@@ -287,7 +234,7 @@ function matchHTML() {
   const uses = state.useOrder.map((id) => {
     const item = ITEM_BY_ID[id];
     return `
-      <button type="button" class="use-card" data-use="${esc(item.id)}" data-say="${esc(item.use)}" aria-pressed="false">
+      <button type="button" class="use-card" data-use="${esc(item.id)}" aria-pressed="false">
         <span class="use-text">${esc(item.use)}</span>
         <span class="badge">已配對</span>
       </button>`;
@@ -297,7 +244,7 @@ function matchHTML() {
       ${topbar()}
       <p class="kicker">遊戲①</p>
       <h2>配對用品與用途</h2>
-      <p class="lede">點選一件用品，再點選用途。也可以把用品拖到用途上。</p>
+      <p class="lede">點選一件用品，再點選用途。</p>
       <div class="toolbar">
         <p class="progress" id="progress">已配對 0／${state.pool.length}</p>
         <span>範圍：${esc(levelLabel)} · ${state.pool.length} 件</span>
@@ -345,7 +292,7 @@ function scenarioHTML() {
   const options = state.optionOrder.map((id) => {
     const item = ITEM_BY_ID[id];
     return `
-      <button type="button" class="option-card" data-option="${esc(item.id)}" data-say="${esc(item.name)}" aria-pressed="false">
+      <button type="button" class="option-card" data-option="${esc(item.id)}" aria-pressed="false">
         <span class="item-photo"><img src="${esc(item.image)}" alt="" width="1024" height="1024" draggable="false"></span>
         <span class="item-name">${esc(item.name)}</span>
         <span class="badge">已選</span>
@@ -473,7 +420,6 @@ function startScenario() {
 }
 
 function go(screen) {
-  window.speechSynthesis?.cancel();
   clearDrag();
   if (screen === "home") {
     state.screen = "home";
@@ -584,7 +530,6 @@ function onItemCard(card) {
   }
   state.selectedItem = state.selectedItem === id ? null : id;
   paintSelection();
-  if (state.selectedItem) speak(card.dataset.say);
 }
 
 function onUseCard(card) {
@@ -596,7 +541,6 @@ function onUseCard(card) {
   }
   state.selectedUse = state.selectedUse === id ? null : id;
   paintSelection();
-  if (state.selectedUse) speak(card.dataset.say);
 }
 
 function revealChoices() {
@@ -634,7 +578,6 @@ function toggleOption(card) {
   const count = document.getElementById("pick-count");
   if (count) count.textContent = `已選 ${state.picked.size} 件`;
   announce("");
-  speak(card.dataset.say);
 }
 
 function confirmChoices() {
@@ -759,21 +702,9 @@ function onClick(event) {
     suppressClick = false;
     return;
   }
-  const narration = event.target.closest("#narration");
-  if (narration) {
-    state.narration = !state.narration;
-    narration.setAttribute("aria-pressed", String(state.narration));
-    if (!state.narration) window.speechSynthesis?.cancel();
-    return;
-  }
   const nav = event.target.closest("[data-nav]");
   if (nav) {
     go(nav.dataset.nav);
-    return;
-  }
-  const intro = event.target.closest("[data-intro]");
-  if (intro) {
-    applyIntro(intro.dataset.intro);
     return;
   }
   const play = event.target.closest(".video-play");
@@ -825,34 +756,6 @@ function onClick(event) {
     nextQuestion();
     return;
   }
-  if (event.target.closest(".safety")) speak(STRINGS.safety);
-  const bannerText = event.target.closest("#correct-banner p, .tip-card p");
-  if (bannerText) speak(bannerText.textContent);
-}
-
-function applyIntro(which) {
-  if (!INTROS[which]) return;
-  state.intro = which;
-  const intro = INTROS[which];
-  const clip = document.querySelector("#home-clip .clip");
-  if (!clip) return;
-  const video = clip.querySelector("video");
-  const image = clip.querySelector("img");
-  const frame = clip.querySelector(".video-frame");
-  video.pause();
-  frame.classList.remove("is-playing");
-  image.src = intro.poster;
-  video.src = intro.video;
-  video.poster = intro.poster;
-  video.setAttribute("aria-label", intro.label);
-  video.load();
-  const button = clip.querySelector(".video-play");
-  button.textContent = "播放短片";
-  document.querySelectorAll("[data-intro]").forEach((node) => {
-    node.setAttribute("aria-pressed", String(node.dataset.intro === which));
-  });
-  const caption = document.getElementById("home-caption");
-  if (caption) caption.textContent = intro.caption;
 }
 
 function onLevelChange(event) {
