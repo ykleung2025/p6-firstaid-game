@@ -30,16 +30,16 @@ const INTROS = {
   scrape: {
     video: "assets/video/intro-scrape.mp4",
     poster: "assets/scenes/scene-scrape.png",
-    label: "天天在操場擦傷了膝蓋",
-    caption: "天天在操場擦傷了膝蓋。",
-    button: "天天：擦傷膝蓋",
+    label: "在操場擦傷了膝蓋",
+    caption: "在操場擦傷了膝蓋。",
+    button: "擦傷膝蓋",
   },
   sprain: {
     video: "assets/video/intro-sprain.mp4",
     poster: "assets/scenes/scene-sprain.png",
-    label: "樂樂在操場扭到腳踝",
-    caption: "樂樂在操場扭到腳踝。",
-    button: "樂樂：扭到腳踝",
+    label: "在操場扭到腳踝",
+    caption: "在操場扭到腳踝。",
+    button: "扭到腳踝",
   },
 };
 
@@ -47,8 +47,8 @@ const QUESTIONS = [
   {
     id: "scrape",
     stem: "擦傷",
-    blurb: "天天在操場擦傷了膝蓋。",
-    label: "天天在操場擦傷了膝蓋",
+    blurb: "在操場擦傷了膝蓋。",
+    label: "在操場擦傷了膝蓋",
     video: "assets/video/intro-scrape.mp4",
     poster: "assets/scenes/scene-scrape.png",
     correct: ["gauze", "saline"],
@@ -57,8 +57,8 @@ const QUESTIONS = [
   {
     id: "sprain",
     stem: "輕微扭傷",
-    blurb: "樂樂在操場扭到腳踝。",
-    label: "樂樂在操場扭到腳踝",
+    blurb: "在操場扭到腳踝。",
+    label: "在操場扭到腳踝",
     video: "assets/video/intro-sprain.mp4",
     poster: "assets/scenes/scene-sprain.png",
     correct: ["coldpack", "elastic"],
@@ -67,8 +67,8 @@ const QUESTIONS = [
   {
     id: "temperature",
     stem: "量體溫",
-    blurb: "樂樂在課室感到不適。",
-    label: "樂樂在課室感到不適",
+    blurb: "在課室感到不適。",
+    label: "在課室感到不適",
     video: "assets/video/scene-temperature.mp4",
     poster: "assets/scenes/scene-temperature.png",
     correct: ["thermometer"],
@@ -77,8 +77,8 @@ const QUESTIONS = [
   {
     id: "cover",
     stem: "小傷口要覆蓋",
-    blurb: "天天在課室，手指有一個小小的傷口。",
-    label: "天天在課室，手指有一個小小的傷口",
+    blurb: "在課室，手指有一個小小的傷口。",
+    label: "在課室，手指有一個小小的傷口",
     video: "assets/video/scene-cover-wound.mp4",
     poster: "assets/scenes/scene-cover-wound.png",
     correct: ["plaster"],
@@ -297,7 +297,7 @@ function matchHTML() {
       ${topbar()}
       <p class="kicker">遊戲①</p>
       <h2>配對用品與用途</h2>
-      <p class="lede">點選一件用品，再點選用途。也可以把用品拖到用途上。</p>
+      <p class="lede">點選一件用品，再點選用途。</p>
       <div class="toolbar">
         <p class="progress" id="progress">已配對 0／${state.pool.length}</p>
         <span>範圍：${esc(levelLabel)} · ${state.pool.length} 件</span>
