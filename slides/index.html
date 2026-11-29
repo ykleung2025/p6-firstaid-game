@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>健康的生活方式　教學簡報</title>
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+  <div class="deck">
+    <div class="stage" id="stage">
+      <img id="slide-image" class="stage-image" src="assets/pages/page-01.png" width="2048" height="1536" alt="第1頁：生命與環境　健康的生活方式">
+      <div class="overlays">
+        <div data-page="2">
+          <div class="video-slot" data-slot="intro">
+            <video playsinline webkit-playsinline controls preload="metadata" controlslist="nodownload">
+              <source src="../assets/video/intro-sprain.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play-btn" aria-label="播放引入短片">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"></circle>
+                <polygon points="26,18 50,32 26,46" fill="#fff"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div data-page="5">
+          <a class="hotspot hotspot-p5-start" href="https://ykleung2025.github.io/p6-firstaid-game" target="_blank" rel="noopener noreferrer" aria-label="開啟互動配對遊戲"></a>
+          <a class="hotspot hotspot-p5-qr" href="https://ykleung2025.github.io/p6-firstaid-game" target="_blank" rel="noopener noreferrer" aria-label="掃描或點擊二維碼開啟遊戲"></a>
+        </div>
+
+        <div data-page="6">
+          <a class="hotspot hotspot-p6-start" href="https://ykleung2025.github.io/p6-firstaid-game" target="_blank" rel="noopener noreferrer" aria-label="開啟互動情景遊戲"></a>
+          <a class="hotspot hotspot-p6-qr" href="https://ykleung2025.github.io/p6-firstaid-game" target="_blank" rel="noopener noreferrer" aria-label="掃描或點擊二維碼開啟遊戲"></a>
+          <div class="video-slot" data-slot="scrape">
+            <video playsinline webkit-playsinline preload="metadata">
+              <source src="../assets/video/intro-scrape.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play-btn" aria-label="播放擦傷短片">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"></circle>
+                <polygon points="26,18 50,32 26,46" fill="#fff"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="video-slot" data-slot="sprain">
+            <video playsinline webkit-playsinline preload="metadata">
+              <source src="../assets/video/intro-sprain.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play-btn" aria-label="播放輕微扭傷短片">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"></circle>
+                <polygon points="26,18 50,32 26,46" fill="#fff"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="video-slot" data-slot="temp">
+            <video playsinline webkit-playsinline preload="metadata">
+              <source src="../assets/video/scene-temperature.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play-btn" aria-label="播放量體溫短片">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"></circle>
+                <polygon points="26,18 50,32 26,46" fill="#fff"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="video-slot" data-slot="wound">
+            <video playsinline webkit-playsinline preload="metadata">
+              <source src="../assets/video/scene-cover-wound.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play-btn" aria-label="播放小傷口要覆蓋短片">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="2"></circle>
+                <polygon points="26,18 50,32 26,46" fill="#fff"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="chrome" aria-label="簡報頁面">
+      <button type="button" id="prev-btn">上一頁</button>
+      <div class="page-indicator" id="page-indicator" aria-live="polite">1 / 10</div>
+      <button type="button" id="next-btn">下一頁</button>
+    </nav>
+  </div>
+  <script src="js/slides.js?v=1"></script>
+</body>
+</html>
